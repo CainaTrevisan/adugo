@@ -19,6 +19,12 @@ const sounds = new Map();
 
 const mem = () => wasm.instance.exports.memory.buffer;
 
+const worker = new Worker('worker.js');
+let ai_ready = false, ai_result;
+worker.onmessage = (e) => { ai_result = e.data; ai_ready = true; };
+
+worker.onerror = (e) => console.error("worker error:", e.message, e.filename, e.lineno);
+
 function color_hex(r, g, b, a) {
   const h = (v) => v.toString(16).padStart(2, '0');
   return '#' + h(r) + h(g) + h(b) + h(a);
@@ -210,6 +216,12 @@ const imports = {
     mute_pressed:  () => {
       const pressed = last_key_pressed === "m";
       last_key_pressed = undefined;
+    },
+
+    ai_post: (p, n) => { ai_ready = false; const b = mem().slice(p, p + n); worker.postMessage(b, [b]); },
+    ai_done: () => ai_ready,
+    ai_take: (p, n) => {
+      new Uint8Array(mem(), p, n).set(new Uint8Array(ai_result));
     },
   },
 };

@@ -38,6 +38,9 @@ foreign odin_env {
 	screen_width         :: proc() -> i32 ---
 	screen_height        :: proc() -> i32 ---
 	time_now             :: proc() -> i64 ---
+    ai_post              :: proc(p: rawptr, n: i32) ---
+    ai_done              :: proc() -> bool ---
+    ai_take              :: proc(p: rawptr, n: i32) ---
 }
 
 // init_window         :: proc(w, h: i32, _: cstring) { js_init_window(w, h) }
@@ -103,6 +106,11 @@ unload_music   :: proc(_: Music) {}
 update_music   :: proc(_: Music) {}
 mouse_position :: proc() -> [2]f32 { return {js_mouse_x(), js_mouse_y()} }
 
-ai_start  :: proc(job: ^AI_Job) { ai_proc(job) }
-ai_finish :: proc() {}
-ai_done   :: proc() -> bool { return true }
+ai_start :: proc(job: ^AI_Job) {
+    ai_in = {game = job.game, depth = i32(job.depth)}
+    n := min(len(job.history), 64)
+    copy(ai_in.hist[:], job.history[len(job.history)-n:])
+    ai_in.n = i32(n)
+    ai_post(&ai_in, size_of(ai_in))
+}
+ai_finish :: proc() { ai_take(&ai_job.result, size_of(Jump)) }

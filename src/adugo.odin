@@ -988,6 +988,25 @@ evaluate_position :: proc(g: Game) -> (evaluation: f32) {
     return evaluation
 }
 
+AI_Input :: struct { game: Game, depth, n: i32, hist: [64]Game }
+ai_in:  AI_Input
+ai_out: Jump
+
+@export ai_init :: proc "contextless" () {
+    context = runtime.default_context()
+    build_topology(); build_vert_grid(); init_configs()   // minimax needs these
+}
+
+@export ai_run :: proc "contextless" () {
+    context = runtime.default_context()
+    h := slice.clone_to_dynamic(ai_in.hist[:ai_in.n])
+    _, ai_out = minimax(ai_in.game, i8(ai_in.depth), &h)
+    delete(h)
+}
+
+@export ai_in_ptr  :: proc "contextless" () -> rawptr { return &ai_in }
+@export ai_out_ptr :: proc "contextless" () -> rawptr { return &ai_out }
+
 // ----------------------------------------------------------------------------
 // Assets System
 // ----------------------------------------------------------------------------
@@ -1038,8 +1057,8 @@ Config :: struct {
     collision_multiplier:      f32 `default:"2.4"`,
     random_threshold:          f32 `default:"0.25"`,
     dim_value:                 f32 `default:"60"`,
-    bgm_volume:                f32 `default:"80"`,
-    sfx_volume:                f32 `default:"100"`,
+    bgm_volume:                f32 `default:"50"`,
+    sfx_volume:                f32 `default:"50"`,
 
     jaguar_player:             Player_Kind `default:"Human"`,
     dog_player:                Player_Kind `default:"Human"`,
