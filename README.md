@@ -13,14 +13,13 @@ Música do [Tallbeard Studios](https://tallbeard.itch.io/)
 ## Build da Versão Desktop
 - Instale a linguagem [odin](https://odin-lang.org/docs/install/)
 - Vá até a pasta `adugo`
-- Compile com `odin build src`
-- Rode o executável `adugo`
+- Compile com `odin build src -out:bin/adugo.bin`
+- Rode o executável `adugo` na pasta `bin`
 
 ## Build da Versão Web
 - Instale a linguagem [odin](https://odin-lang.org/docs/install/)
 - Vá até a pasta `adugo`
 - Compile com `odin build src -out:web/adugo.wasm -target=js_wasm32`
-- Rode o executável `adugo`
 - Abra um servidor web. Por exemplo, usando python: `python3 -m http.server`
 - Abra o navegador e digite `http://localhost:8000/web/` na URL.
 
@@ -39,14 +38,13 @@ Music by [Tallbeard Studios](https://tallbeard.itch.io/)
 ## Build Desktop Version
 - Install the [odin language](https://odin-lang.org/docs/install/)
 - Go to the directory `adugo`
-- Compile with `odin build src`
-- Run the executable `adugo`
+- Compile with `odin build src -out:bin/adugo.bin`
+- Run the executable `adugo` on the directory `bin`
 
 ## Build Web Version
 - Install the [odin language](https://odin-lang.org/docs/install/)
 - Go to the directory `adugo`
 - Compile with `odin build src -out:web/adugo.wasm -target=js_wasm32`
-- Run the executable `adugo`
 - Open a web server. For Example, using python: `python3 -m http.server`
 - Open a web browser and enter `http://localhost:8000/web/` on the URL.
 
